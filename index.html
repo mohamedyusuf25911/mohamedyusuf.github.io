@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Yusuf · SigmaByte (click‑image slider)</title>
+  <meta name="description" content="Mohamed Yusuf MCA – Founder SigmaByte. Web, App, AI solutions. Madurai.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* OPTIMIZED – PURE CSS LAYOUT, LIGHTBOX SLIDER ON CLICK */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:linear-gradient(145deg, #e8f1ff 0%, #d4e6ff 100%);
+      --card-bg:#fff;
+      --text-dark:#0a2540;
+      --text-medium:#1f4e79;
+      --accent:#2b6296;
+      --shadow-sm:0 4px 12px rgba(0,20,40,0.08);
+      --shadow-md:0 12px 24px rgba(0,20,40,0.12);
+      --radius:20px;
+    }
+    body{
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:var(--bg);
+      min-height:100vh;
+      padding:1rem;
+      line-height:1.5;
+      color:var(--text-dark);
+    }
+    .card{
+      max-width:900px;
+      margin:0 auto;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-md);
+      overflow:hidden;
+    }
+    .hero{
+      height:250px;
+      background:var(--accent);
+      margin-bottom:2rem;
+    }
+    .profile{
+      padding:2rem;
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:2rem;
+      align-items:start;
+    }
+    .profile-img{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid #fff;
+      box-shadow:var(--shadow-md);
+      grid-row:span 3;
+      cursor:pointer;
+    }
+    .name-group h1{
+      font-size:2rem;
+      font-weight:700;
+      color:var(--text-dark);
+      margin-bottom:0.25rem;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:0.5rem;
+    }
+    .degree{
+      display:inline-block;
+      background:rgba(43,98,150,0.1);
+      color:var(--accent);
+      padding:0.25rem 1rem;
+      border-radius:25px;
+      font-size:0.95rem;
+      font-weight:500;
+    }
+    .title{
+      font-size:1.4rem;
+      color:var(--text-medium);
+      font-weight:600;
+      margin-bottom:1rem;
+    }
+    .bio{
+      background:linear-gradient(135deg, #f8fbff, #f0f5ff);
+      padding:1.5rem;
+      border-radius:16px;
+      border-left:4px solid var(--accent);
+      font-size:1rem;
+    }
+    .social{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.2rem;
+      justify-content:center;
+      padding:2rem;
+      background:linear-gradient(135deg, #f8fbff, #f0f5ff);
+    }
+    .social-link{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:0.65rem;
+      padding:1rem 1.75rem;
+      background:#fff;
+      border-radius:60px;
+      text-decoration:none;
+      color:var(--text-dark);
+      font-weight:600;
+      font-size:1.1rem;
+      box-shadow:var(--shadow-sm);
+      min-width:100px;
+      text-align:center;
+      transition:transform 0.1s;
+    }
+    .social-link:hover{transform:translateY(-2px);}
+    .social-link i{font-size:2.2rem;}
+    .actions{padding:0 2rem 2rem;}
+    .action-grid{display:grid;gap:1rem;grid-template-columns:1fr;}
+    .action-btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:0.75rem;
+      padding:1rem 1.5rem;
+      background:linear-gradient(135deg, #e8f1ff, #d4e6ff);
+      border-radius:50px;
+      text-decoration:none;
+      color:var(--text-dark);
+      font-weight:600;
+      box-shadow:var(--shadow-sm);
+      text-align:center;
+      transition:transform 0.1s;
+    }
+    .action-btn:hover{transform:translateY(-1px);}
+    .actions-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    
+    /* PORTFOLIO GRID (thumbnails) */
+    .portfolio{padding:2rem;}
+    .portfolio-header{
+      font-size:1.7rem;
+      font-weight:600;
+      color:var(--text-dark);
+      margin-bottom:1.5rem;
+      padding-bottom:0.75rem;
+      border-bottom:3px solid var(--accent);
+      display:flex;
+      align-items:center;
+      gap:0.75rem;
+    }
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));
+      gap:1rem;
+      margin-top:1rem;
+    }
+    .portfolio-item{cursor:pointer;}
+    .portfolio-item img{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:16px;
+      box-shadow:var(--shadow-sm);
+      object-fit:cover;
+      background:#fff;
+      display:block;
+      transition:transform 0.2s;
+    }
+    .portfolio-item:hover img{transform:scale(1.05);}
+    
+    /* ===== SLIDER LIGHTBOX (appears on image click, EXCEPT profile) ===== */
+    .slider-lightbox {
+      position:fixed;
+      top:0; left:0;
+      width:100vw; height:100vh;
+      background:rgba(0,0,0,0.95);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+      backdrop-filter:blur(8px);
+    }
+    .slider-lightbox.active {
+      display:flex;
+    }
+    .slider-container {
+      position:relative;
+      width:min(800px, 90vw);
+      background:#111;
+      border-radius:24px;
+      padding:20px 20px 30px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.6);
+    }
+    /* main slides wrapper */
+    .slider-window {
+      width:100%;
+      border-radius:16px;
+      overflow:hidden;
+      background:#1a1a1a;
+    }
+    .slider-flex {
+      display:flex;
+      transition:transform 0.3s ease;
+    }
+    .slider-flex img {
+      width:100%;
+      flex-shrink:0;
+      object-fit:contain;
+      max-height:60vh;
+      background:#1a1a1a;
+    }
+    /* nav buttons */
+    .slider-prev, .slider-next {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(255,255,255,0.2);
+      color:white;
+      border:none;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      font-size:2rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      backdrop-filter:blur(4px);
+      border:1px solid rgba(255,255,255,0.3);
+      transition:0.2s;
+      z-index:10;
+    }
+    .slider-prev{left:10px;}
+    .slider-next{right:10px;}
+    .slider-prev:hover, .slider-next:hover{
+      background:rgba(255,255,255,0.4);
+    }
+    /* dots */
+    .slider-dots {
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:15px;
+    }
+    .dot {
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#555;
+      cursor:pointer;
+      transition:0.2s;
+    }
+    .dot.active {
+      background:var(--accent);
+      transform:scale(1.3);
+    }
+    .close-slider {
+      position:absolute;
+      top:-5px; right:-5px;
+      background:white;
+      color:black;
+      width:36px;
+      height:36px;
+      border-radius:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding-bottom: 7.5px;
+      font-size:1.8rem;
+      font-weight:bold;
+      cursor:pointer;
+      border:none;
+      text-align: center;
+      box-shadow:0 4px 12px black;
+      z-index:20;
+    }
+    .close-slider:hover{background:#f0f0f0;}
+    .footer{
+      padding:1.5rem 2rem;
+      background:linear-gradient(135deg, #f8fbff, #f0f5ff);
+      text-align:center;
+      color:var(--text-medium);
+      font-size:0.95rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:0.5rem;
+      flex-wrap:wrap;
+    }
+    @media (max-width:700px){
+      .profile{grid-template-columns:1fr;text-align:center;gap:1.5rem;}
+      .profile-img{justify-self:center;}
+      .name-group h1{justify-content:center;}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+      .actions-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="hero">
+    <img src="./Gemini_Generated_Image_qzkoceqzkoceqzko.png" width="100%" height="290" alt="hero" loading="lazy">
+  </div>
+
+  <div class="profile">
+    <!-- profile image click opens ONLY profile photo (not slider) as requested -->
+    <img src="./Myphoto.JPG" alt="Mohamed Yusuf" class="profile-img" loading="lazy" onclick="openProfileOnly()">
+    <div class="name-group">
+      <h1>Mohamed Yusuf <span class="degree">MCA</span></h1>
+      <div class="title">Founder – SigmaByte</div>
+    </div>
+    <div class="bio">
+      SigmaByte is a leading web & app development, data science, and AI company based in Madurai, India.
+      We deliver innovative digital solutions that help businesses grow and succeed.
+    </div>
+  </div>
+
+  <div class="social">
+    <a href="https://wa.me/919677843197" class="social-link" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="https://www.linkedin.com/in/mohamed-yusuf-b585b7398/" class="social-link" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="https://www.youtube.com/@DecodeX-20" class="social-link" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://github.com/mohamedyusuf25911" class="social-link" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://www.upwork.com/freelancers/~01757abc25b015fdb6" class="social-link" target="_blank" rel="noopener"><i class="fab fa-upwork"></i> Upwork</a>
+    <a href="https://www.fiverr.com/mohamed_yusuf59/buying?source=avatar_menu_profile" class="social-link" target="_blank" rel="noopener"><i class="fab fa-fiverr"></i> Fiverr</a>
+  </div>
+
+  <div class="actions">
+    <div class="action-grid">
+      <a href="https://sigmabyte.in" class="action-btn" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Visit SigmaByte</a>
+      <a href="tel:+919677843197" class="action-btn"><i class="fas fa-phone-alt"></i> +91 9677843197</a>
+      <a href="mailto:mohamedyusuf31894@gmail.com" class="action-btn"><i class="fas fa-envelope"></i> Email Me</a>
+      <div class="actions-row">
+        <a href="https://maps.app.goo.gl/BhYuo8QEUV2j3z2a6" class="action-btn" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i> Location</a>
+        <a href="#" class="action-btn" id="scrollTop"><i class="fas fa-home"></i> Top</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio">
+    <div class="portfolio-header"><i class="fas fa-briefcase"></i> Experience & Portfolio</div>
+    <!-- Thumbnail grid: clicking any (except profile) opens the SLIDER with that image active -->
+    <div class="portfolio-grid">
+      <div class="portfolio-item" onclick="openSlider(0)">
+        <img src="./ui Home/Experience.jpg" alt="portfolio" loading="lazy">
+      </div>
+      <div class="portfolio-item" onclick="openSlider(1)">
+        <img src="./ui Home/Screenshot 2025-08-08 065322.jpg" alt="portfolio" loading="lazy">
+      </div>
+      <div class="portfolio-item" onclick="openSlider(2)">
+        <img src="./ui Home/Screenshot 2026-02-23 051609.jpg" alt="portfolio" loading="lazy">
+      </div>
+      <div class="portfolio-item" onclick="openSlider(3)">
+        <img src="./ui Home/Screenshot 2026-02-23 052700.jpg" alt="portfolio" loading="lazy">
+      </div>
+      <div class="portfolio-item" onclick="openSlider(4)">
+        <img src="./ui Home/Screenshot 2026-02-23 053102.jpg" alt="portfolio" loading="lazy">
+      </div>
+      <div class="portfolio-item" onclick="openSlider(5)">
+        <img src="./ui Home/thumb.jpg" alt="portfolio" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDER LIGHTBOX (for portfolio images only) -->
+  <div class="slider-lightbox" id="sliderLightbox">
+    <div class="slider-container">
+      <span class="close-slider" onclick="closeSlider()">&times;</span>
+      <!-- main sliding area -->
+      <div class="slider-window">
+        <div class="slider-flex" id="sliderFlex">
+          <!-- images will be injected from JS -->
+        </div>
+      </div>
+      <!-- prev/next -->
+      <button class="slider-prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+      <!-- dots -->
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <i class="fas fa-map-marker-alt"></i> Madurai, Tamil Nadu, India •
+    <i class="far fa-copyright"></i> SigmaByte 2026
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- IMAGE ARRAY (same as before + extra thumb if needed)
+    const portfolioImages = [
+      './ui Home/Experience.jpg',
+      './ui Home/Screenshot 2025-08-08 065322.jpg',
+      './ui Home/Screenshot 2026-02-23 051609.jpg',
+      './ui Home/Screenshot 2026-02-23 052700.jpg',
+      './ui Home/Screenshot 2026-02-23 053102.jpg',
+      './ui Home/thumb.jpg',
+      './ui Home/wq.jpg'   // seventh image (index 6) – visible if grid had more, but we show only 6 thumbs. Keep for possible extra.
+    ];
+
+    // ----- STATE
+    let currentIndex = 0;
+    const sliderBox = document.getElementById('sliderLightbox');
+    const sliderFlex = document.getElementById('sliderFlex');
+    const dotsContainer = document.getElementById('sliderDots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // Build slider images inside flex (all portfolio images, EXCLUDING profile photo)
+    function buildSliderImages() {
+      sliderFlex.innerHTML = ''; 
+      portfolioImages.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'portfolio slide';
+        sliderFlex.appendChild(img);
+      });
+    }
+    buildSliderImages();
+
+    // Update dots and slide position
+    function updateSlider(index) {
+      const total = portfolioImages.length;
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      currentIndex = index;
+
+      // move slide
+      sliderFlex.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      // update dots
+      let dotsHtml = '';
+      for (let i = 0; i < total; i++) {
+        dotsHtml += `<span class="dot ${i === currentIndex ? 'active' : ''}" data-index="${i}"></span>`;
+      }
+      dotsContainer.innerHTML = dotsHtml;
+
+      // attach click to new dots
+      document.querySelectorAll('.dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          const idx = parseInt(e.target.getAttribute('data-index'), 10);
+          if (!isNaN(idx)) updateSlider(idx);
+        });
+      });
+    }
+
+    // open slider with specific index (called from thumbnails)
+    window.openSlider = function(index) {
+      if (index < 0 || index >= portfolioImages.length) index = 0;
+      updateSlider(index);
+      sliderBox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+
+    // close slider
+    window.closeSlider = function() {
+      sliderBox.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    // prev/next
+    prevBtn.addEventListener('click', () => {
+      updateSlider(currentIndex - 1);
+    });
+    nextBtn.addEventListener('click', () => {
+      updateSlider(currentIndex + 1);
+    });
+
+    // close on background click (click on overlay, not container)
+    sliderBox.addEventListener('click', function(e) {
+      if (e.target === sliderBox) closeSlider();
+    });
+
+    // profile photo opens standalone (only profile image, NOT slider)
+    window.openProfileOnly = function() {
+      // We'll reuse the same slider but replace images with just the profile photo? No: requirement says "if i click the image, this must show the slider except my photo"
+      // Profile photo should NOT show slider. It can show the profile image in a simple lightbox (not slider). We'll open a simple version using alert? Better: show only that image in a simple overlay.
+      // But to keep consistent, we open the SAME slider but with only one image? That would be a slider with one image – still a slider, but requirement: "except my photo" means profile click does NOT open slider.
+      // So we implement a separate simple lightbox for profile photo only.
+      const profileLightbox = document.createElement('div');
+      profileLightbox.style.position = 'fixed';
+      profileLightbox.style.top = '0';
+      profileLightbox.style.left = '0';
+      profileLightbox.style.width = '100vw';
+      profileLightbox.style.height = '100vh';
+      profileLightbox.style.backgroundColor = 'rgba(0,0,0,0.95)';
+      profileLightbox.style.display = 'flex';
+      profileLightbox.style.justifyContent = 'center';
+      profileLightbox.style.alignItems = 'center';
+      profileLightbox.style.zIndex = '2000';
+      profileLightbox.style.cursor = 'pointer';
+      const img = document.createElement('img');
+      img.src = './Myphoto.JPG';
+      img.style.maxWidth = '80vw';
+      img.style.maxHeight = '80vh';
+      img.style.borderRadius = '20px';
+      img.style.boxShadow = '0 0 30px black';
+      img.style.objectFit = 'contain';
+      profileLightbox.appendChild(img);
+      profileLightbox.onclick = function() { document.body.removeChild(profileLightbox); document.body.style.overflow = ''; };
+      document.body.appendChild(profileLightbox);
+      document.body.style.overflow = 'hidden';
+    };
+
+    // Scroll to top
+    document.getElementById('scrollTop')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    // if the user clicks any image inside portfolio grid (already handled), but we also want to ensure keyboard / etc
+    // extra: close on escape
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && sliderBox.classList.contains('active')) {
+        closeSlider();
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>
